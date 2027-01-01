@@ -32,8 +32,9 @@ export function HomePage() {
               alt={image.alt}
               fill
               priority={index === 0}
+              quality={95}
               loading={index === 0 ? undefined : "eager"}
-              sizes="(max-width: 760px) 100vw, 70vw"
+              sizes=" 100vw"
               className={`hero-image ${slide === index ? "active" : ""}`}
               style={{
                 objectPosition:

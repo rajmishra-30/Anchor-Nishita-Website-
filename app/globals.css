@@ -1453,9 +1453,11 @@ main,
     font-size: 12px;
   }
 
-  .hero-image {
-    object-position: center 31%;
-  }
+ .hero-image {
+  object-position: center 31%;
+  animation: none;
+  transform: scale(1.015);
+}
 
   .hero-index {
     right: 6%;

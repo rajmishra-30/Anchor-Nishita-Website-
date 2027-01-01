@@ -36,7 +36,9 @@ export const viewport: Viewport = { themeColor: "#f5f0e8", width: "device-width"
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`} data-scroll-behavior="smooth">
-      <body><ScrollToTop />
+      <body>
+        <ScrollToTop />
+     
         <IntroLoader />
         <SiteHeader />
         {children}

@@ -4,7 +4,7 @@ import { siteData } from "@/lib/site-data";
 
 export function SiteFooter() {
   return <footer className="site-footer">
-    <Link href="/" className="footer-brand">Nitisha.</Link>
+    <Link href="/" className="footer-brand">Nishita.</Link>
     <nav className="footer-links" aria-label="Footer navigation">
       <Link href="/about">About</Link>
       <Link href="/#experiences">Experiences</Link>

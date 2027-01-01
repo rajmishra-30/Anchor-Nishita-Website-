@@ -1,4 +1,4 @@
-# Nitisha — Anchor Portfolio Website
+# Nishita — Anchor Portfolio Website
 
 ## Stack
 Next.js App Router, TypeScript, React, Tailwind CSS, Framer Motion and Lucide icons.
@@ -25,10 +25,10 @@ npm start
 - `app/` routes, layout and global styles
 - `app/events/[slug]/` individual event category pages
 - `components/` reusable navigation, footer, reveal and homepage sections
-- `public/images/` Nitisha's images
+- `public/images/` Nishita's images
 
 ## Replace before launch
-- `public/images/nitisha-hero-1.webp`: replace with the best hero portrait.
+- `public/images/Nishita-hero-1.webp`: replace with the best hero portrait.
 - `components/home-page.tsx`: replace the second and third hero gradient placeholders with real images.
 - `app/events/[slug]/page.tsx`: replace gallery tiles with event photos/videos.
 - `components/home-page.tsx`: update the six category labels if needed, add real testimonials and client cutouts.

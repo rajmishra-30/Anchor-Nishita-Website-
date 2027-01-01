@@ -6,7 +6,7 @@ import { siteData } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Nitisha about your event, celebration or hosting enquiry."
+  description: "Get in touch with Nishita about your event, celebration or hosting enquiry."
 };
 
 export default function ContactPage() {

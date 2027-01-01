@@ -8,7 +8,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
   return (
     <header className="site-header">
-      <Link href="/" className="brand" onClick={close}>Nitisha<span>.</span></Link>
+      <Link href="/" className="brand" onClick={close}>Nishita<span>.</span></Link>
       <nav className={`nav-links ${open ? "open" : ""}`} id="site-navigation">
         <Link href="/" onClick={close}>Home</Link>
         <Link href="/about" onClick={close}>About</Link>

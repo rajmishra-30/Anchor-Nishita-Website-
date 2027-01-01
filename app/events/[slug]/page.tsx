@@ -36,7 +36,7 @@ export default async function EventPage({ params }: EventPageProps) {
       <section className={`event-hero event-hero--${event.slug.replace("-events", "").replace("-nights", "").replace("-carnival", "").replace("-emcee", "").replace("-celebrations", "")}`}>
         <div className="event-hero-copy">
           <EventBackButton />
-          <div className="eyebrow">Nitisha · Experiences / 0{categoryIndex + 1}</div>
+          <div className="eyebrow">Nishita · Experiences / 0{categoryIndex + 1}</div>
           <h1>{event.title}<br /><em>{event.accent}</em></h1>
           <p>{event.introduction}</p>
           <Link href="/contact" className="button-light" style={{ marginTop: 15 }}>Enquire about your event <ArrowUpRight size={14} /></Link>
@@ -79,7 +79,7 @@ export default async function EventPage({ params }: EventPageProps) {
         </Reveal>
         <div className="video-grid">
           <Reveal><VideoPlaceholder title={`${event.shortTitle} · Event film`} image={event.gallery[0]} videoUrl={event.videoUrl} /></Reveal>
-          <Reveal delay={.1}><VideoPlaceholder title="Nitisha · On stage" image={siteData.videoPoster} /></Reveal>
+          <Reveal delay={.1}><VideoPlaceholder title="Nishita · On stage" image={siteData.videoPoster} /></Reveal>
         </div>
       </section>
 

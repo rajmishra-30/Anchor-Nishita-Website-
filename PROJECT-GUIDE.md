@@ -1,4 +1,4 @@
-# Nitisha Anchor Website
+# Nishita Anchor Website
 
 ## Where to edit the site
 
@@ -6,10 +6,10 @@ Most editable content and links are centralised in [`lib/site-data.ts`](./lib/si
 
 ## Replacing placeholder photography
 
-- **Three homepage hero photos:** edit `siteData.heroImages` in `lib/site-data.ts`. The current files are `public/images/nitisha-hero-1.webp`, `public/images/IMG-20261125-WA0246.jpg` and `public/images/IMG-20261125-WA0254.jpg`. Replace these files or point each `src` at another local image. Keep all three entries to retain the automatic crossfade.
+- **Three homepage hero photos:** edit `siteData.heroImages` in `lib/site-data.ts`. The current files are `public/images/Nishita-hero-1.webp`, `public/images/IMG-20261125-WA0246.jpg` and `public/images/IMG-20261125-WA0254.jpg`. Replace these files or point each `src` at another local image. Keep all three entries to retain the automatic crossfade.
 - **Event category cards:** change each category's `image` in `siteData.categories`. These same images are used as the event page hero photos.
 - **Event page galleries:** change each category's `gallery` array. Add the image file under `public/images/`, then add its path to that category's array. The layout adapts to the number of images.
-- **About portrait:** replace `public/images/nitisha-hero-1.webp`, or change the image path in `app/about/page.tsx` and the homepage `about-band` in `components/home-page.tsx`.
+- **About portrait:** replace `public/images/Nishita-hero-1.webp`, or change the image path in `app/about/page.tsx` and the homepage `about-band` in `components/home-page.tsx`.
 - **Testimonial portraits:** set each testimonial's `image` in `siteData.testimonials`. Square or portrait crops work best.
 
 Use WebP or AVIF for new photographs where possible. Images are rendered with Next.js `Image` for responsive sizing and optimisation.

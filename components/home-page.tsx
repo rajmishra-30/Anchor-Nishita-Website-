@@ -23,7 +23,7 @@ export function HomePage() {
   return (
     <main>
       {/* HERO */}
-      <section className="hero" aria-label="Nitisha, anchor and event host">
+      <section className="hero" aria-label="Nishita, anchor and event host">
         <div className="hero-image-wrap" aria-hidden="true">
           {siteData.heroImages.map((image, index) => (
             <Image
@@ -68,7 +68,7 @@ export function HomePage() {
 
           <div className="hero-actions hero-enter hero-enter-4">
             <Link href="/contact" className="button-dark button-gold">
-              Book Nitisha <ArrowUpRight size={14} />
+              Book Nishita <ArrowUpRight size={14} />
             </Link>
 
             <Link href="/#experiences" className="button-light">
@@ -184,8 +184,8 @@ export function HomePage() {
       <section className="section about-band">
         <Reveal className="about-band-image">
           <Image
-            src="/images/nitisha-hero-1.webp"
-            alt="Nitisha, bringing her warmth and energy to the stage"
+            src="/images/Nishita-hero-1.webp"
+            alt="Nishita, bringing her warmth and energy to the stage"
             fill
             sizes="(max-width: 760px) 88vw, 45vw"
           />
@@ -226,7 +226,7 @@ export function HomePage() {
             className="button-light"
             style={{ marginTop: 25 }}
           >
-            More about Nitisha <ArrowUpRight size={14} />
+            More about Nishita <ArrowUpRight size={14} />
           </Link>
         </Reveal>
       </section>
@@ -250,7 +250,7 @@ export function HomePage() {
         <div className="video-grid">
           <Reveal>
             <VideoPlaceholder
-              title="Nitisha · Showreel"
+              title="Nishita · Showreel"
               image={siteData.videoPoster}
               videoUrl={siteData.showreelUrl}
             />

@@ -7,7 +7,7 @@ import { siteData } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet Nitisha: a warm, thoughtful host who brings people together and makes every celebration feel like its own."
+  description: "Meet Nishita: a warm, thoughtful host who brings people together and makes every celebration feel like its own."
 };
 
 export default function AboutPage() {
@@ -23,10 +23,10 @@ export default function AboutPage() {
 
       <section className="section about-story">
         <Reveal className="about-photo">
-          <Image src="/images/nitisha-hero-1.webp" alt="Nitisha sharing a moment with the audience" fill priority sizes="(max-width: 760px) 88vw, 42vw" />
+          <Image src="/images/Nishita-hero-1.webp" alt="Nishita sharing a moment with the audience" fill priority sizes="(max-width: 760px) 88vw, 42vw" />
         </Reveal>
         <Reveal className="about-story-copy" delay={.1}>
-          <div className="section-kicker">Hello, I’m Nitisha</div>
+          <div className="section-kicker">Hello, I’m Nishita</div>
           <h2 className="section-title">I make moments<br /><em>feel like memories.</em></h2>
           <p className="body-copy">Whether it is a room full of industry leaders or a dance floor full of family and friends, my goal stays the same: create a space where people connect, celebrate and enjoy being there. I bring thoughtful preparation, confident stage presence and an instinct for the moment.</p>
           <p className="body-copy">Every event begins with listening: understanding the people, the purpose and the feeling you want your guests to take home. The rest is a little planning, a lot of heart and knowing when to let a moment unfold.</p>
@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div className="section-kicker">Your people. Your story.</div>
           <h2 className="section-title">Let’s make the<br /><em>next moment yours.</em></h2>
         </div>
-        <Link href="/contact" className="button-light">Work with Nitisha <ArrowUpRight size={14} /></Link>
+        <Link href="/contact" className="button-light">Work with Nishita <ArrowUpRight size={14} /></Link>
       </section>
     </main>
   );

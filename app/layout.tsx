@@ -6,6 +6,7 @@ import { IntroLoader } from "@/components/intro-loader";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { siteData } from "@/lib/site-data";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import { ScrollToTop } from "@/components/scroll-to-top";
 
 const displayFont = Playfair_Display({
   subsets: ["latin"],
@@ -35,7 +36,7 @@ export const viewport: Viewport = { themeColor: "#f5f0e8", width: "device-width"
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`} data-scroll-behavior="smooth">
-      <body>
+      <body><ScrollToTop />
         <IntroLoader />
         <SiteHeader />
         {children}

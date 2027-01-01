@@ -18,13 +18,13 @@ export function Reveal({
   return (
     <motion.div
       className={`${className} ${isVisible ? "is-visible" : ""}`}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       onViewportEnter={() => setIsVisible(true)}
       onViewportLeave={() => setIsVisible(false)}
       viewport={{ once: false, amount: 0.14 }}
       transition={{
-        duration: 0.65,
+        duration: 0.8,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

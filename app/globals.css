@@ -3,10 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================================
-   01. ROOT & GLOBAL
-========================================= */
-
 :root {
   --wine: #4a1725;
   --wine-deep: #2d1019;
@@ -29,6 +25,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   overflow-x: hidden;
   background: var(--ivory);
@@ -60,9 +57,38 @@ img {
   letter-spacing: -.045em;
 }
 
-/* =========================================
-   02. HEADER & NAVIGATION
-========================================= */
+/* SUBTLE GLITTER BACKGROUND */
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 16%, rgba(174,132,91,.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 72%, rgba(174,132,91,.75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 43% 34%, rgba(174,132,91,.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 61% 84%, rgba(174,132,91,.8) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 22%, rgba(174,132,91,.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 93% 58%, rgba(174,132,91,.8) 50%, transparent 100%);
+  background-size: 310px 270px;
+  animation: glitter-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes glitter-twinkle {
+  from { opacity: .10; }
+  to { opacity: .32; }
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
 
 .site-header {
   position: fixed;
@@ -105,7 +131,7 @@ img {
 }
 
 .nav-links a {
-  transition: color .2s ease;
+  transition: color .18s ease;
 }
 
 .nav-links a:hover,
@@ -134,10 +160,7 @@ img {
   font-size: 10px;
   letter-spacing: .11em;
   text-transform: uppercase;
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    border-color .25s ease;
+  transition: transform .16s ease, background .16s ease;
 }
 
 .nav-cta:hover,
@@ -155,9 +178,7 @@ img {
   cursor: pointer;
 }
 
-/* =========================================
-   03. HERO SECTION
-========================================= */
+/* HERO */
 
 .hero {
   position: relative;
@@ -166,58 +187,13 @@ img {
   height: min(820px, 100svh);
   align-items: center;
   overflow: hidden;
-  isolation: isolate;
   background: var(--wine-deep);
   color: var(--ivory);
 }
 
-.hero-image-wrap {
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 0 32%;
-  overflow: hidden;
-  background: var(--wine-deep);
-  isolation: isolate;
-}
-
-/* Each image occupies the same area.
-   Active image fades in above the previous image. */
-
-.hero-image-wrap .hero-image {
-  position: absolute !important;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 37%;
-  filter: saturate(.82) brightness(.84);
-  opacity: 0;
-  transform: scale(1.04);
-  transition:
-    opacity 2.2s cubic-bezier(.22,1,.36,1),
-    filter 1.5s ease;
-  animation: slow-zoom 22s ease-in-out infinite alternate;
-  will-change: opacity, transform;
-}
-
-.hero-image-wrap .hero-image.active {
-  z-index: 1;
-  opacity: 1;
-}
-
-@keyframes slow-zoom {
-  from {
-    transform: scale(1.02);
-  }
-  to {
-    transform: scale(1.14);
-  }
-}
-
 .hero::after {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   inset: 0;
   background: linear-gradient(
     90deg,
@@ -229,9 +205,40 @@ img {
   pointer-events: none;
 }
 
+.hero-image-wrap {
+  position: absolute;
+  inset: 0 0 0 32%;
+  overflow: hidden;
+  background: var(--wine-deep);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 37%;
+  filter: saturate(.78) brightness(.84);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 2.1s cubic-bezier(.22,1,.36,1);
+  will-change: opacity, transform;
+}
+
+.hero-image.active {
+  opacity: 1;
+  animation: hero-active-zoom 8s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes hero-active-zoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.32); }
+}
+
 .hero-content {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   width: min(1160px, 88%);
   margin: 56px auto 0;
 }
@@ -282,6 +289,29 @@ img {
   margin-top: 27px;
 }
 
+/* HERO TEXT ANIMATION */
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-text-enter .95s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.hero-enter-1 { animation-delay: 2.05s; }
+.hero-enter-2 { animation-delay: 2.18s; }
+.hero-enter-3 { animation-delay: 2.32s; }
+.hero-enter-4 { animation-delay: 2.46s; }
+
+@keyframes hero-text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .button-light {
   display: inline-flex;
   min-height: 42px;
@@ -295,9 +325,7 @@ img {
   font-size: 10px;
   letter-spacing: .11em;
   text-transform: uppercase;
-  transition:
-    transform .25s ease,
-    background .25s ease;
+  transition: transform .16s ease, background .16s ease;
 }
 
 .button-light:hover {
@@ -317,7 +345,7 @@ img {
 
 .hero-index {
   position: absolute;
-  z-index: 3;
+  z-index: 2;
   right: 5%;
   bottom: 29px;
   color: rgba(255,255,255,.72);
@@ -330,77 +358,52 @@ img {
   font-weight: 500;
 }
 
-/* =========================================
-   04. MARQUEE
-========================================= */
+/* MARQUEE */
 
 .marquee-shell {
   position: relative;
-  z-index: 1;
   overflow: hidden;
-  isolation: isolate;
   padding: 18px 0;
   border-bottom: 1px solid rgba(74,23,37,.1);
   background: var(--paper);
 }
 
-/* Soft faded edges, not hard shadows */
-
 .marquee-shell::before,
 .marquee-shell::after {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   top: 0;
   bottom: 0;
-  width: clamp(55px, 11vw, 155px);
+  width: 10%;
   content: "";
   pointer-events: none;
-  box-shadow: none !important;
 }
 
 .marquee-shell::before {
   left: 0;
-  background: linear-gradient(
-    90deg,
-    var(--paper) 0%,
-    rgba(235,226,214,.92) 22%,
-    rgba(235,226,214,.55) 55%,
-    rgba(235,226,214,0) 100%
-  );
+  background: linear-gradient(90deg,var(--paper) 15%,rgba(235,226,214,.88) 48%,transparent);
 }
 
 .marquee-shell::after {
   right: 0;
-  background: linear-gradient(
-    270deg,
-    var(--paper) 0%,
-    rgba(235,226,214,.92) 22%,
-    rgba(235,226,214,.55) 55%,
-    rgba(235,226,214,0) 100%
-  );
+  background: linear-gradient(270deg,var(--paper) 15%,rgba(235,226,214,.88) 48%,transparent);
 }
-
-/* Four equal sequences in JSX = 25% travel */
 
 .marquee-track {
   display: flex;
-  flex-wrap: nowrap;
   width: max-content;
-  max-width: none;
   will-change: transform;
-  animation: marquee-right 42s linear infinite;
+  animation: marquee-right 36s linear infinite;
 }
 
 .marquee-sequence {
   display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
+  flex: none;
   width: max-content;
 }
 
 .marquee-item {
   display: flex;
-  flex: 0 0 auto;
   padding: 0 25px;
   align-items: center;
   gap: 24px;
@@ -417,23 +420,11 @@ img {
 }
 
 @keyframes marquee-right {
-  from {
-    transform: translate3d(-25%,0,0);
-  }
-  to {
-    transform: translate3d(0,0,0);
-  }
+  from { transform: translate3d(-25%,0,0); }
+  to { transform: translate3d(0,0,0); }
 }
 
-@media (hover: hover) {
-  .marquee-shell:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-/* =========================================
-   05. GENERAL SECTIONS
-========================================= */
+/* GENERAL SECTIONS */
 
 .section {
   padding: 94px max(6%, calc((100% - 1160px)/2));
@@ -476,9 +467,26 @@ img {
   line-height: 1.9;
 }
 
-/* =========================================
-   06. CATEGORY CARDS
-========================================= */
+/* EXPERIENCE SECTION SEPARATION */
+
+.section#experiences {
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 100px;
+  border-top: 1px solid rgba(74,23,37,.12);
+  background: var(--paper);
+}
+
+.section#experiences::before {
+  display: block;
+  width: 58px;
+  height: 2px;
+  margin-bottom: 30px;
+  background: var(--gold);
+  content: "";
+}
+
+/* EVENT CATEGORY CARDS */
 
 .category-grid {
   display: grid;
@@ -518,20 +526,12 @@ img {
 }
 
 .category-card::before {
-  background: linear-gradient(
-    180deg,
-    rgba(23,8,14,.04) 17%,
-    rgba(23,8,14,.77) 100%
-  );
+  background: linear-gradient(180deg,rgba(23,8,14,.04) 17%,rgba(23,8,14,.77) 100%);
   transition: opacity .45s ease;
 }
 
 .category-card::after {
-  background: linear-gradient(
-    180deg,
-    rgba(23,8,14,.04) 17%,
-    rgba(23,8,14,.2) 100%
-  );
+  background: linear-gradient(180deg,rgba(23,8,14,.04) 17%,rgba(23,8,14,.2) 100%);
   opacity: 0;
   transition: opacity .45s ease;
 }
@@ -545,11 +545,12 @@ img {
   z-index: -2;
   object-fit: cover;
   animation: image-zoom 23s ease-in-out infinite alternate;
+  transition: filter 1s cubic-bezier(.16,1,.3,1);
 }
 
 .category-card:hover .category-photo,
 .category-card:focus-visible .category-photo {
-  animation-duration: 11s;
+  transform: scale(1.18);
   filter: brightness(.76);
 }
 
@@ -593,10 +594,7 @@ img {
   place-items: center;
   border: 1px solid rgba(255,255,255,.6);
   border-radius: 50%;
-  transition:
-    color .2s,
-    background .2s,
-    transform .2s;
+  transition: color .2s, background .2s, transform .2s;
 }
 
 .category-card:hover .arrow {
@@ -605,9 +603,7 @@ img {
   color: var(--wine);
 }
 
-/* =========================================
-   07. ABOUT BAND
-========================================= */
+/* ABOUT BAND */
 
 .about-band {
   display: grid;
@@ -643,16 +639,32 @@ img {
   background: #69434a;
 }
 
-.about-band-image img {
+.about-band-image img,
+.about-photo img {
+  transform: scale(1.02);
   object-fit: cover;
-  object-position: center 36%;
-  animation: image-zoom 24s ease-in-out infinite alternate;
-  transition: filter .4s ease;
+  will-change: transform;
+  animation: none;
 }
 
-.about-band-image:hover img {
-  animation-duration: 12s;
-  filter: brightness(.84);
+.about-band-image img {
+  object-position: center 36%;
+}
+
+.about-photo img {
+  object-position: center 32%;
+}
+
+/* AUTOMATIC ABOUT IMAGE ZOOM ON VIEWPORT ENTRY */
+
+.about-band-image.is-visible img,
+.about-photo.is-visible img {
+  animation: about-image-zoom 13s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes about-image-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.32); }
 }
 
 .about-copy {
@@ -681,9 +693,7 @@ img {
   text-transform: uppercase;
 }
 
-/* =========================================
-   08. SHOWREEL & VIDEO
-========================================= */
+/* SHOWREEL */
 
 .showreel-heading {
   display: flex;
@@ -718,23 +728,19 @@ img {
   object-fit: cover;
   opacity: .68;
   animation: image-zoom 23s ease-in-out infinite alternate;
-  transition: opacity .4s ease, filter .4s ease;
+  transition: opacity .8s ease, filter .8s ease, transform 1s ease;
 }
 
 .video-placeholder:hover img {
-  animation-duration: 11s;
   filter: brightness(.78);
   opacity: .82;
+  transform: scale(1.16);
 }
 
 .video-placeholder::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(27,10,16,.48),
-    transparent 62%
-  );
+  background: linear-gradient(0deg,rgba(27,10,16,.48),transparent 62%);
   content: "";
   pointer-events: none;
 }
@@ -778,9 +784,7 @@ img {
   object-fit: cover;
 }
 
-/* =========================================
-   09. TESTIMONIALS
-========================================= */
+/* TESTIMONIALS */
 
 .testimonial-grid {
   display: grid;
@@ -863,9 +867,7 @@ img {
   letter-spacing: .12em;
 }
 
-/* =========================================
-   10. INSTAGRAM & CONTACT
-========================================= */
+/* INSTAGRAM AND CONTACT */
 
 .instagram-band {
   display: flex;
@@ -908,9 +910,7 @@ img {
   color: var(--ivory);
 }
 
-/* =========================================
-   11. FOOTER
-========================================= */
+/* FOOTER */
 
 .site-footer {
   display: grid;
@@ -947,9 +947,7 @@ img {
   gap: 8px 16px;
 }
 
-/* =========================================
-   12. INNER PAGE HERO
-========================================= */
+/* INNER PAGE HERO */
 
 .page-hero {
   position: relative;
@@ -995,9 +993,7 @@ img {
   line-height: 1.85;
 }
 
-/* =========================================
-   13. EVENT PAGES
-========================================= */
+/* EVENT DETAIL PAGES */
 
 .event-hero {
   display: grid;
@@ -1047,12 +1043,12 @@ img {
 .event-hero-photo img {
   object-fit: cover;
   animation: image-zoom 23s ease-in-out infinite alternate;
-  transition: filter .35s ease;
+  transition: filter .8s ease, transform 1s ease;
 }
 
 .event-hero-photo:hover img {
-  animation-duration: 11s;
   filter: brightness(.8);
+  transform: scale(1.16);
 }
 
 .event-hero-photo::after {
@@ -1109,9 +1105,7 @@ img {
   font-size: clamp(34px,4.6vw,54px);
 }
 
-/* =========================================
-   14. GALLERY
-========================================= */
+/* EVENT GALLERY */
 
 .gallery-grid {
   display: grid;
@@ -1133,12 +1127,12 @@ img {
 .gallery-tile img {
   object-fit: cover;
   animation: image-zoom 23s ease-in-out infinite alternate;
-  transition: filter .4s ease;
+  transition: filter .8s ease, transform 1s ease;
 }
 
 .gallery-tile:hover img {
-  animation-duration: 11s;
   filter: brightness(.78);
+  transform: scale(1.16);
 }
 
 .gallery-tile::after {
@@ -1176,9 +1170,7 @@ img {
   text-transform: uppercase;
 }
 
-/* =========================================
-   15. ABOUT PAGE
-========================================= */
+/* ABOUT PAGE */
 
 .about-story {
   display: grid;
@@ -1192,18 +1184,6 @@ img {
   min-height: 500px;
   overflow: hidden;
   background: #69434a;
-}
-
-.about-photo img {
-  object-fit: cover;
-  object-position: center 32%;
-  animation: image-zoom 24s ease-in-out infinite alternate;
-  transition: filter .4s ease;
-}
-
-.about-photo:hover img {
-  animation-duration: 12s;
-  filter: brightness(.84);
 }
 
 .about-story-copy .body-copy {
@@ -1250,38 +1230,7 @@ img {
   line-height: 1.35;
 }
 
-/* =========================================
-   16. BACK BUTTON
-========================================= */
-
-.event-back-button {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
-  border: 1px solid rgba(255,255,255,.38);
-  background: transparent;
-  color: var(--ivory);
-  font-size: 9px;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background .25s ease, border-color .25s ease;
-}
-
-.event-back-button:hover {
-  border-color: var(--gold);
-  background: rgba(255,255,255,.08);
-}
-
-.event-back-button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-/* =========================================
-   17. WHATSAPP FLOATING BUTTON
-========================================= */
+/* WHATSAPP */
 
 .whatsapp-float {
   position: fixed;
@@ -1297,16 +1246,12 @@ img {
   background: #2c7655;
   color: white;
   box-shadow: 0 5px 18px rgba(31,57,43,.2);
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    box-shadow .25s ease;
+  transition: transform .16s ease, background .16s ease;
 }
 
 .whatsapp-float:hover {
   transform: translateY(-3px) scale(1.04);
   background: #246747;
-  box-shadow: 0 8px 22px rgba(31,57,43,.28);
 }
 
 .whatsapp-float:focus-visible {
@@ -1320,9 +1265,7 @@ img {
   left: 18px;
 }
 
-/* =========================================
-   18. INTRO LOADER
-========================================= */
+/* INTRO LOADER */
 
 .intro-loader {
   position: fixed;
@@ -1377,20 +1320,12 @@ img {
 }
 
 @keyframes mark-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes line-in {
-  to {
-    transform: scaleX(1);
-  }
+  to { transform: scaleX(1); }
 }
 
 @keyframes loader-out {
@@ -1403,20 +1338,23 @@ img {
 }
 
 @keyframes image-zoom {
-  from {
-    transform: scale(1.015);
-  }
-  to {
-    transform: scale(1.075);
-  }
+  from { transform: scale(1.015); }
+  to { transform: scale(1.075); }
 }
 
-/* =========================================
-   19. MOBILE RESPONSIVE
-========================================= */
+/* BUTTON TAP RESPONSE */
+
+.button-dark:active,
+.button-light:active,
+.nav-cta:active,
+.whatsapp-float:active {
+  transform: scale(.96);
+  transition-duration: .08s;
+}
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 760px) {
-
   html {
     scroll-padding-top: 78px;
   }
@@ -1478,8 +1416,6 @@ img {
     font-size: 8px;
   }
 
-  /* Mobile hero */
-
   .hero {
     min-height: 680px;
     height: 91svh;
@@ -1490,28 +1426,6 @@ img {
   .hero-image-wrap {
     inset: 0;
   }
-
-  .hero-image-wrap .hero-image {
-  opacity: 0;
-  transform: scale(1.05);
-  animation: none;
-  transition: opacity 2.2s ease-in-out;
-  will-change: opacity, transform;
-}
-
-.hero-image.active {
-  opacity: 1;
-  animation: hero-active-zoom 8s ease-out forwards;
-}
-
-@keyframes hero-active-zoom {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1.32);
-  }
-}
 
   .hero::after {
     background: linear-gradient(
@@ -1539,12 +1453,14 @@ img {
     font-size: 12px;
   }
 
+  .hero-image {
+    object-position: center 31%;
+  }
+
   .hero-index {
     right: 6%;
     bottom: 23px;
   }
-
-  /* Mobile marquee */
 
   .marquee-shell {
     padding: 14px 0;
@@ -1552,11 +1468,7 @@ img {
 
   .marquee-shell::before,
   .marquee-shell::after {
-    width: 55px;
-  }
-
-  .marquee-track {
-    animation-duration: 34s;
+    width: 12%;
   }
 
   .marquee-item {
@@ -1564,8 +1476,6 @@ img {
     gap: 16px;
     font-size: 16px;
   }
-
-  /* General sections */
 
   .section {
     padding: 60px 6%;
@@ -1589,7 +1499,14 @@ img {
     gap: 22px;
   }
 
-  /* Categories */
+  .section#experiences {
+    padding-top: 58px;
+    padding-bottom: 66px;
+  }
+
+  .section#experiences::before {
+    margin-bottom: 24px;
+  }
 
   .category-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -1641,36 +1558,13 @@ img {
     height: 30px;
   }
 
-  /* About */
-
- 
-/* ABOUT IMAGE REVEAL ZOOM */
-.about-band-image,
-.about-photo {
-  overflow: hidden;
-}
-
-.about-band-image img,
-.about-photo img {
-  transform: scale(1);
-  will-change: transform;
-}
-
-.about-band-image.is-visible img,
-.about-photo.is-visible img {
-  animation: about-image-zoom 9s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-@keyframes about-image-zoom {
-  0% {
-    transform: scale(1);
+  .about-band-image {
+    min-height: 330px;
   }
 
-  100% {
-    transform: scale(1.3);
+  .about-band {
+    gap: 15px;
   }
-}
-
 
   .stat-row {
     gap: 22px;
@@ -1679,8 +1573,6 @@ img {
   .stat strong {
     font-size: 27px;
   }
-
-  /* Video */
 
   .showreel-heading {
     align-items: flex-start;
@@ -1697,8 +1589,6 @@ img {
   .video-placeholder.secondary {
     min-height: 230px;
   }
-
-  /* Testimonials */
 
   .testimonial-grid {
     grid-template-columns: 1fr;
@@ -1720,8 +1610,6 @@ img {
     font-size: 17px;
   }
 
-  /* Instagram and contact */
-
   .instagram-band {
     align-items: flex-start;
     flex-direction: column;
@@ -1733,12 +1621,10 @@ img {
     padding: 62px 6%;
   }
 
-  /* Footer */
-
   .site-footer {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding: 25px 72px 25px 6%;
+    padding: 25px 6% 25px 6%;
   }
 
   .footer-links {
@@ -1754,7 +1640,9 @@ img {
     gap: 12px 16px;
   }
 
-  /* Inner pages */
+  .site-footer {
+    padding-right: 72px;
+  }
 
   .page-hero {
     padding: 128px 6% 50px;
@@ -1791,8 +1679,6 @@ img {
     display: inline-flex;
   }
 
-  /* Gallery */
-
   .gallery-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
@@ -1809,8 +1695,6 @@ img {
   .gallery-tile:nth-child(even) {
     margin-top: 18px;
   }
-
-  /* About page */
 
   .about-photo {
     min-height: 360px;
@@ -1829,10 +1713,6 @@ img {
     font-size: 7px;
   }
 }
-
-/* =========================================
-   20. VERY SMALL MOBILE SCREENS
-========================================= */
 
 @media (max-width: 370px) {
   .nav-cta {
@@ -1858,120 +1738,47 @@ img {
     min-height: 226px;
   }
 }
-
-/* =========================================
-   21. REDUCED MOTION ACCESSIBILITY
-========================================= */
-
-
-  .intro-loader {
-    animation-name: loader-out !important;
-    animation-duration: .4s !important;
-    animation-delay: .9s !important;
-  }
-
-
-/* HERO CROSSFADE + STRONGER ZOOM */
-.hero-image {
-  opacity: 0;
-  transform: scale(1.08);
-  animation: none;
-  transition: opacity 1.8s cubic-bezier(.22, 1, .36, 1);
-  will-change: opacity, transform;
-}
-
-.hero-image.active {
-  opacity: 1;
-  animation: hero-active-zoom 5.5s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-@keyframes hero-active-zoom {
-  from { transform: scale(1.08); }
-  to { transform: scale(1.22); }
-}
-
-/* REPEATED IMAGE REVEAL */
+/* HOVER-ONLY IMAGE ZOOM */
 .category-photo,
-.about-band-image img,
 .video-placeholder img,
 .event-hero-photo img,
-.gallery-tile img,
-.about-photo img {
+.gallery-tile img {
+  animation: none;
+  transform: scale(1);
   transition:
-    transform 1.15s cubic-bezier(.16, 1, .3, 1),
-    filter 1.15s cubic-bezier(.16, 1, .3, 1);
+    transform 1.1s cubic-bezier(.16,1,.3,1),
+    filter 1.1s cubic-bezier(.16,1,.3,1);
 }
 
 .category-card:hover .category-photo,
-.category-card:focus-visible .category-photo,
-.about-band-image:hover img,
 .video-placeholder:hover img,
 .event-hero-photo:hover img,
-.gallery-tile:hover img,
-.about-photo:hover img {
-  transform: scale(1.17);
-  filter: brightness(.72);
+.gallery-tile:hover img {
+  transform: scale(1.22);
+  filter: brightness(.68);
+}/* HERO IMAGE QUALITY */
+.hero-image {
+  filter: saturate(.95) brightness(.96);
 }
 
-/* VOICE THAT BRINGS THE ROOM TOGETHER */
-.about-band-image img {
-  transition:
-    transform 1.5s cubic-bezier(.16, 1, .3, 1),
-    filter 1.5s ease;
+/* HERO TEXT: FASTER ENTRANCE */
+@keyframes hero-text-fast {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.about-band-image:hover img {
-  transform: scale(1.2);
-  filter: brightness(.78);
+.hero-content > * {
+  opacity: 0;
+  animation: hero-text-fast .28s cubic-bezier(.16,1,.3,1) forwards;
 }
 
-/* FASTER BUTTON FEEDBACK */
-.button-dark,
-.button-light,
-.nav-cta,
-.whatsapp-float,
-.menu-button {
-  transition-duration: .16s;
-}
-
-.button-dark:active,
-.button-light:active,
-.nav-cta:active,
-.whatsapp-float:active {
-  transform: scale(.96);
-  transition-duration: .08s;
-}
-
-/* SUBTLE BEIGE GLITTER */
-body {
-  background-color: var(--ivory);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .28;
-  background-image:
-    radial-gradient(1.4px 1.4px at 8% 16%, rgba(174,132,91,.7) 50%, transparent 100%),
-    radial-gradient(1px 1px at 24% 72%, rgba(174,132,91,.65) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 43% 34%, rgba(174,132,91,.55) 50%, transparent 100%),
-    radial-gradient(1px 1px at 61% 84%, rgba(174,132,91,.7) 50%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 78% 22%, rgba(174,132,91,.6) 50%, transparent 100%),
-    radial-gradient(1px 1px at 93% 58%, rgba(174,132,91,.65) 50%, transparent 100%);
-  background-size: 310px 270px;
-  animation: glitter-twinkle 5s ease-in-out infinite alternate;
-}
-
-main,
-.site-footer {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes glitter-twinkle {
-  from { opacity: .12; }
-  to { opacity: .38; }
-}
+.hero-content > *:nth-child(1) { animation-delay: .06s; }
+.hero-content > *:nth-child(2) { animation-delay: .12s; }
+.hero-content > *:nth-child(3) { animation-delay: .18s; }
+.hero-content > *:nth-child(4) { animation-delay: .24s; }

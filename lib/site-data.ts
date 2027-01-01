@@ -23,11 +23,11 @@ export const siteData = {
   phone: "+91 95522 75887",
   whatsappUrl: "https://wa.me/919552275887",
   location: "Goa, India",
-  heroImages: [
-    { src: "/images/nitisha-hero-1.webp", alt: "Nitisha welcoming guests on stage" },
-    { src: "/images/IMG-20261125-WA0246.jpg", alt: "Nitisha in a silver gown, smiling for the camera" },
-    { src: "/images/IMG-20261125-WA0254.jpg", alt: "Nitisha in a silver gown, looking toward the stage" }
-  ],
+ heroImages: [
+  { src: "/images/IMG-20261125-WA0254.jpg", alt: "Nitisha in a silver gown, looking toward the stage" },
+  { src: "/images/nitisha-hero-1.webp", alt: "Nitisha welcoming guests on stage" },
+  { src: "/images/IMG-20261125-WA0246.jpg", alt: "Nitisha in a silver gown, smiling for the camera" }
+],
   marqueeCategories: [
     "Corporate Events",
     "Sangeet Nights",
